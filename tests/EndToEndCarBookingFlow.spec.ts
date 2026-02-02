@@ -10,7 +10,7 @@ import { takeScreenshot } from '../src/Utils/screenshot';
 test.afterEach(async ({ page }, testInfo) => {
   if (testInfo.status !== testInfo.expectedStatus) {
     await page.screenshot({
-      path: `screenshots/FAILED-${testInfo.title}.png`,
+      path: `Screenshots/FAILED-${testInfo.title}.png`,
       fullPage: true,
     });
   }
@@ -22,9 +22,10 @@ test('End to End Booking Flow', async ({ page }, testInfo) => {
 
   const home = new HomePage(page);
 
+  await home.verifyHomeLogo();
+
   await takeScreenshot(page, testInfo, '01-home-page');
 
-  await home.verifyHomeLogo();
   await home.clickOnUserLoginButton();
 
   const login = new UserLoginPage(page);
@@ -32,10 +33,10 @@ test('End to End Booking Flow', async ({ page }, testInfo) => {
 
   const searched = new SearchedPage(page);
   await searched.selectCar(
-  process.env.CAR_NAME!,
-  process.env.CAR_YEAR!,
-  process.env.CAR_PRICE!
-);
+    process.env.CAR_NAME!,
+    process.env.CAR_YEAR!,
+    process.env.CAR_PRICE!
+  );
 
   const carPage = new CarDetailsPage(page);
   await carPage.fillBookingDetails([
@@ -63,5 +64,5 @@ test('End to End Booking Flow', async ({ page }, testInfo) => {
 
   await booking.placeOrder(process.env.COUPON!);
 
-  await takeScreenshot(page,testInfo, '05-after-booking-details');
+  await takeScreenshot(page, testInfo, '05-after-booking-details');
 });

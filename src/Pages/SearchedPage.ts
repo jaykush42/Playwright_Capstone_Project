@@ -14,7 +14,7 @@ export class SearchedPage {
     console.log(`Searching car ${carName} ${carYear} ${carPrice}`);
 
     // wait until cards are loaded
-    await expect(this.po.cards.first()).toBeVisible({ timeout: 90_000 });
+    await expect(this.po.cards.first()).toBeVisible({ timeout: 90000 });
 
     const count = await this.po.cards.count();
     console.log(`Car List: ${count}`);
@@ -40,7 +40,7 @@ export class SearchedPage {
         await rentNowBtn.scrollIntoViewIfNeeded();
 
         await Promise.all([
-          this.page.waitForNavigation({ timeout: 90_000 }),
+          this.page.waitForNavigation({ timeout: 90000 }),
           rentNowBtn.click(),
         ]);
 

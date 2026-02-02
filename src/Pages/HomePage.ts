@@ -10,10 +10,11 @@ export class HomePage {
 
   async verifyHomeLogo() {
     await expect(this.selectors.homeLogo).toBeVisible();
+    await expect(this.selectors.homePageImg).toBeVisible();
   }
 
   async clickOnCarsButton() {
-    await this.selectors.carsButton.click(); // auto-wait
+    await this.selectors.carsButton.click(); 
   }
 
   async clickOnUserLoginButton() {
